@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    />
+    <style>
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding-top: 3rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Telegram Bot Dashboard</h1>
+      <p>
+        Use this interface to test the scraping endpoint that powers the Telegram bot.
+      </p>
+      <form id="scrape-form">
+        <label for="url">URL</label>
+        <input type="url" id="url" name="url" placeholder="https://example.com" required />
+        <button type="submit">Scrape</button>
+      </form>
+      <article id="result" style="display: none">
+        <h2>Scrape Result</h2>
+        <p><strong>URL:</strong> <span id="result-url"></span></p>
+        <p><strong>Title:</strong> <span id="result-title"></span></p>
+      </article>
+    </main>
+    <script>
+      const form = document.getElementById('scrape-form');
+      const result = document.getElementById('result');
+      const resultUrl = document.getElementById('result-url');
+      const resultTitle = document.getElementById('result-title');
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const url = form.url.value;
+
+        const response = await fetch('/scrape', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url }),
+        });
+
+        if (!response.ok) {
+          alert('Scrape failed. Check the server logs for more information.');
+          return;
+        }
+
+        const data = await response.json();
+        resultUrl.textContent = data.url;
+        resultTitle.textContent = data.title;
+        result.style.display = 'block';
+      });
+    </script>
+  </body>
+</html>
+
+
