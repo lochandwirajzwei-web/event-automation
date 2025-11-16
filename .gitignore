@@ -4,3 +4,4 @@ AppInstaller.msixbundle
 *.exe
 *.msix
 
+.env
